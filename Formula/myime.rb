@@ -6,8 +6,9 @@
 
 class Myime < Formula
   desc "Chinese Pinyin & Xiaohe Shuangpin input method for macOS (powered by Rime)"
-  homepage "https://github.com/aaa2015/myime"
-  url "git@github.com:aaa2015/myime.git", using: :git, branch: "main"
+  homepage "https://github.com/aaa2015/homebrew-ss/releases/tag/myime-v0.1.0"
+  url "https://github.com/aaa2015/homebrew-ss/releases/download/myime-v0.1.0/myime-macos-0.1.0.tar.gz"
+  sha256 "2b48cfa5517630c50c64cbf3d2b209fe5c8e75f7e263125fe0b94b402749974b"
   version "0.1.0"
   license "MIT"
 

@@ -45,7 +45,7 @@ myss -t state established
 
 ## More Information
 
-- [myime Repository](https://github.com/aaa2015/myime)
+- [myime Release (macOS)](https://github.com/aaa2015/homebrew-ss/releases/tag/myime-v0.1.0)
 - [myss Repository](https://github.com/aaa2015/myiosss)
 
 ## License
