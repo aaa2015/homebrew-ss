@@ -14,20 +14,21 @@ brew tap aaa2015/ss
 | Formula | Description |
 |---------|-------------|
 | myss | Socket statistics tool for macOS (Linux ss command clone) |
-| mycode | AI coding assistant with TUI interface |
+| myime | Chinese Pinyin & Xiaohe Shuangpin input method for macOS (powered by Rime) |
 
-## mycode
+## myime
 
 ```bash
 # Install
-brew install aaa2015/ss/mycode
+brew install aaa2015/ss/myime
 
-# Launch interactive TUI
-mycode
-
-# Show help
-mycode --help
+# Copy into macOS Input Methods
+rm -rf "$HOME/Library/Input Methods/myime.app"
+cp -R "$(brew --prefix myime)/myime.app" "$HOME/Library/Input Methods/myime.app"
+killall myime 2>/dev/null || true
 ```
+
+Then add **myime** in **System Settings → Keyboard → Input Sources**.
 
 ## myss
 
@@ -44,7 +45,7 @@ myss -t state established
 
 ## More Information
 
-- [mycode Repository](https://github.com/aaa2015/mycode)
+- [myime Repository](https://github.com/aaa2015/myime)
 - [myss Repository](https://github.com/aaa2015/myiosss)
 
 ## License
