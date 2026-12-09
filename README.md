@@ -19,16 +19,11 @@ brew tap aaa2015/ss
 ## myime
 
 ```bash
-# Install
-brew install aaa2015/ss/myime
-
-# Copy into macOS Input Methods
-rm -rf "$HOME/Library/Input Methods/myime.app"
-cp -R "$(brew --prefix myime)/myime.app" "$HOME/Library/Input Methods/myime.app"
-killall myime 2>/dev/null || true
+# Install (automatically builds, installs into ~/Library/Input Methods, and registers)
+brew install --cask aaa2015/ss/myime
 ```
 
-Then add **myime** in **System Settings → Keyboard → Input Sources**.
+Then add **myime** in **System Settings → Keyboard → Input Sources → + → Simplified Chinese** (log out and back in if it doesn't appear immediately).
 
 ## myss
 
