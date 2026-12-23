@@ -1,6 +1,6 @@
 cask "myime" do
-  version "0.1.2"
-  sha256 "a28ef0ce20c41281f8f32a83592e9b9d4375716089b02f411b7a23bad847cc9d"
+  version "0.1.3"
+  sha256 "ed18011ae98cb1e3e3cf500290b614ef8ef95f04bdfd833d8c045ffd260d3374"
 
   url "https://github.com/aaa2015/homebrew-ss/releases/download/myime-v#{version}/myime-macos-#{version}.tar.gz"
   name "myime"
@@ -24,7 +24,7 @@ cask "myime" do
   end
 
   caveats <<~EOS
-    myime 0.1.2 declares a single input mode (com.myime.inputmethod.myime.Hans),
+    myime 0.1.2 and newer declare a single input mode (com.myime.inputmethod.myime.Hans),
     so the input source entry used by 0.1.1 and earlier is no longer selectable.
     If you are upgrading, remove it and add it back once:
       System Settings -> Keyboard -> Input Sources
