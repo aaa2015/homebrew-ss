@@ -4,33 +4,23 @@ cask "myime" do
 
   url "https://github.com/aaa2015/homebrew-ss/releases/download/myime-v#{version}/myime-macos-#{version}.tar.gz"
   name "myime"
-  desc "Chinese Pinyin & Xiaohe Shuangpin input method for macOS (powered by Rime)"
+  desc "Chinese Pinyin & Xiaohe Shuangpin input method (powered by Rime)"
   homepage "https://github.com/aaa2015/homebrew-ss/releases/tag/myime-v#{version}"
 
-  depends_on macos: ">= :ventura"
   depends_on formula: "librime"
-
-  preflight do
-    build_root = staged_path/"myime-macos-#{version}"
-    system_command "/bin/bash", args: ["#{build_root}/macos/build.sh"]
-    librime_dylib = HOMEBREW_PREFIX/"opt/librime/lib/librime.dylib"
-    frameworks = build_root/"macos/build/myime.app/Contents/Frameworks"
-    if librime_dylib.exist? && !(frameworks/"librime.dylib").exist?
-      FileUtils.cp librime_dylib, frameworks/"librime.dylib"
-      system_command "/usr/bin/codesign",
-                     args: ["--force", "--deep", "--sign", "-", "#{build_root}/macos/build/myime.app"]
-    end
-  end
+  depends_on macos: :ventura
 
   input_method "myime-macos-#{version}/macos/build/myime.app"
 
-  postflight do
-    app_path = "#{Dir.home}/Library/Input Methods/myime.app"
-    system_command "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister",
-                   args: ["-f", app_path]
-    system_command "/usr/bin/swift",
-                   args: ["-e", "import Carbon; TISRegisterInputSource(URL(fileURLWithPath: \"#{app_path}\") as CFURL)"]
-    system_command "/usr/bin/killall", args: ["myime"], must_succeed: false
+  preflight_steps do
+    run "/bin/bash",
+        args:           ["{{staged_path}}/myime-macos-{{version}}/macos/build.sh"],
+        writable_paths: ["{{staged_path}}/myime-macos-{{version}}"],
+        print_stdout:   true
+  end
+
+  postflight_steps do
+    terminate_process "myime"
   end
 
   caveats <<~EOS

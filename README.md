@@ -19,7 +19,7 @@ brew tap aaa2015/ss
 ## myime
 
 ```bash
-# Install (automatically builds, installs into ~/Library/Input Methods, and registers)
+# Install (automatically builds and installs into ~/Library/Input Methods)
 brew install --cask aaa2015/ss/myime
 ```
 
