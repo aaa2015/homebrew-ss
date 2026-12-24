@@ -1,6 +1,6 @@
 cask "myime" do
-  version "0.1.3"
-  sha256 "ed18011ae98cb1e3e3cf500290b614ef8ef95f04bdfd833d8c045ffd260d3374"
+  version "0.1.4"
+  sha256 "1cb3d6d8cc1caeb70db1b3899f40eb3103940d9cd3a9020235a0724d05baaff2"
 
   url "https://github.com/aaa2015/homebrew-ss/releases/download/myime-v#{version}/myime-macos-#{version}.tar.gz"
   name "myime"
